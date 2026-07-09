@@ -8,6 +8,8 @@ Official Python SDK for [Helix](https://helixread.com) — market grounding for 
 pip install helix-python
 ```
 
+Grab a free API key (250 requests/day, no card) at [helixread.com](https://helixread.com).
+
 ## Quickstart
 
 ```python
@@ -28,13 +30,7 @@ print(ctx["regime"], ctx.get("peers"))
 
 ## Starter agents
 
-Open-source templates: [github.com/julosssprog/helix-agents](https://github.com/julosssprog/helix-agents)
-
-```bash
-git clone https://github.com/julosssprog/helix-agents.git
-export HELIX_API_KEY=hx_...
-python helix-agents/regime-sentinel/run.py
-```
+Download agent zips from [helixread.com/agents](https://helixread.com/agents) (free API key required).
 
 ## Docs
 

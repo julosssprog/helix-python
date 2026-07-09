@@ -23,8 +23,6 @@ dependencies = ["requests>=2.28"]
 [project.urls]
 Homepage = "https://helixread.com"
 Documentation = "https://helixread.com/developers"
-Repository = "https://github.com/julosssprog/helix-python"
-"Agent templates" = "https://github.com/julosssprog/helix-agents"
 
 [project.optional-dependencies]
 dev = ["pytest", "build", "twine"]
