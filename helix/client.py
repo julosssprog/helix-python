@@ -19,7 +19,7 @@ from typing import Any
 
 import requests
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 __all__ = [
     "HelixClient",
     "HelixError",
@@ -214,6 +214,7 @@ class HelixClient:
         since: str | None = None,
         citations: bool = False,
         corpus_q: str | None = None,
+        debug: bool = False,
     ) -> dict:
         """One consolidated, grounded blob: regime, macro, sectors + per-ticker
         technicals/fundamentals/news, with explicit ``missing_data``.
@@ -225,6 +226,7 @@ class HelixClient:
             since: ISO date/datetime — adds a ``diff`` of what changed since.
             citations: Wrap fields with ``{value, source, as_of}`` provenance.
             corpus_q: Optional corpus search folded into the context.
+            debug: Include server-side assembly timings per phase.
         """
         params: dict[str, Any] = {"depth": depth}
         if symbols:
@@ -237,6 +239,8 @@ class HelixClient:
             params["citations"] = "true"
         if corpus_q:
             params["corpus_q"] = corpus_q
+        if debug:
+            params["debug"] = "true"
         return self._request("GET", "/agent/context", params=params)
 
     def ticker(self, symbol: str) -> dict:
